@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoleStyle – інтернет-магазин взуття | Луцьк</title>
+  <meta name="description" content="Інтернет-магазин взуття SoleStyle – жіноче, чоловіче та дитяче взуття від провідних брендів. Зручна доставка, широкий вибір розмірів.">
+  <meta name="keywords" content="інтернет-магазин взуття, купити взуття онлайн, жіноче взуття, чоловіче взуття, Nike, Adidas, взуття Луцьк">
+  <meta property="og:title" content="SoleStyle – ваш магазин взуття">
+  <meta property="og:description" content="Широкий вибір взуття за доступними цінами">
+  <meta property="og:image" content="images/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: #333333;
+      background: #FFFFFF;
+      padding-top: 70px;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ===== ЛІСТИНГ 2.2 – CSS-стилі шапки сайту ===== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 70px;
+      background-color: #1A1A1A;
+      z-index: 1000;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #FFFFFF;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+    .nav-list a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .nav-list a:hover {
+      color: #E63946;
+    }
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .icon-search, .icon-cart {
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #E63946;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== ЛІСТИНГ 2.4 – CSS-стилі підвалу сайту ===== */
+    .site-footer {
+      background-color: #1A1A1A;
+      color: #FFFFFF;
+      padding: 50px 5% 20px;
+      margin-top: 60px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-about p {
+      color: #CCCCCC;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+    .footer-nav h4, .footer-contacts h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .footer-nav ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-nav a {
+      color: #CCCCCC;
+      text-decoration: none;
+      line-height: 2;
+      transition: color 0.3s;
+    }
+    .footer-nav a:hover { color: #E63946; }
+    .footer-contacts p {
+      color: #CCCCCC;
+      font-size: 14px;
+      line-height: 2;
+    }
+    .footer-bottom {
+      border-top: 1px solid #444;
+      padding-top: 20px;
+      text-align: center;
+      color: #999;
+      font-size: 13px;
+    }
+
+    /* ===== СЛАЙДЕР ===== */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide.active { opacity: 1; }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .slide-content {
+      position: relative;
+      text-align: center;
+      color: #FFFFFF;
+      z-index: 2;
+      padding: 20px;
+    }
+    .slide-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .slide-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #E63946;
+      color: #FFFFFF;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      background: #c0303c;
+      transform: translateY(-2px);
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      padding: 14px 18px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.3s;
+    }
+    .slider-btn:hover { background: rgba(255,255,255,0.4); }
+    .slider-btn.prev { left: 20px; }
+    .slider-btn.next { right: 20px; }
+
+    /* ===== КАТЕГОРІЇ ===== */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1A1A1A;
+    }
+    .categories {
+      padding: 70px 5%;
+      background: #F5F5F5;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      height: 320px;
+      display: block;
+    }
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .category-card:hover img { transform: scale(1.07); }
+    .category-card span {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      padding: 30px 20px 18px;
+    }
+
+    /* ===== КАТАЛОГ (PRODUCTS GRID) ===== */
+    .catalog-section {
+      padding: 70px 5%;
+    }
+    .catalog-layout {
+      display: flex;
+      gap: 30px;
+    }
+    .filters-sidebar {
+      width: 240px;
+      flex-shrink: 0;
+    }
+    .filter-group {
+      margin-bottom: 25px;
+    }
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1A1A1A;
+    }
+    .filter-group select,
+    .filter-group input[type=range] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      font-family: 'Raleway', sans-serif;
+    }
+    .btn-filter {
+      width: 100%;
+      padding: 10px;
+      background: #1A1A1A;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+    .btn-filter:hover { background: #E63946; }
+    #price-display {
+      font-size: 13px;
+      color: #666;
+      margin-top: 5px;
+    }
+    
+    /* Змінено: Тепер 4 картки в ряд і зменшено проміжок між ними */
+    .products-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      border: 1px solid #eee;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transform: translateY(-3px);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #F5F5F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    
+    /* Оптимізовано відступи всередині меншої картки */
+    .product-info {
+      padding: 12px;
+    }
+    .brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      margin: 4px 0;
+      color: #1A1A1A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .price {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #E63946;
+      margin-bottom: 10px;
+    }
+    .btn-cart {
+      width: 100%;
+      padding: 8px;
+      background: #1A1A1A;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+    .btn-cart:hover { background: #E63946; }
+
+    /* ===== ПЕРЕВАГИ ===== */
+    .features {
+      padding: 70px 5%;
+      background: #F5F5F5;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+    .feature-item .icon { font-size: 40px; margin-bottom: 15px; }
+    .feature-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .feature-item p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* ===== ВІДГУКИ ===== */
+    .reviews {
+      padding: 70px 5%;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: #F5F5F5;
+      padding: 24px;
+      border-radius: 4px;
+    }
+    .review-stars { color: #E63946; font-size: 18px; margin-bottom: 10px; }
+    .review-text { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 15px; }
+    .review-author { font-weight: 600; font-size: 14px; color: #1A1A1A; }
+
+    /* ===== АКЦІЇ (SALE) ===== */
+    .sale-section {
+      padding: 70px 5%;
+      background: #fff;
+    }
+    .sale-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .sale-card {
+      border: 1px solid #eee;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .sale-card:hover {
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      transform: translateY(-4px);
+    }
+    .sale-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #E63946;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 5px 10px;
+      border-radius: 3px;
+      z-index: 2;
+    }
+    .sale-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F5F5F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sale-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .sale-card:hover .sale-img img { transform: scale(1.08); }
+    .sale-info {
+      padding: 16px;
+    }
+    .sale-brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+    }
+    .sale-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      margin: 6px 0 10px;
+      color: #1A1A1A;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .price-old {
+      font-size: 14px;
+      color: #aaa;
+      text-decoration: line-through;
+    }
+    .price-new {
+      font-size: 20px;
+      font-weight: 700;
+      color: #E63946;
+    }
+
+    /* ===== NOTIFICATION TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1A1A1A;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MODALS ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .size-modal {
+      background: #fff;
+      border-radius: 8px;
+      padding: 36px 32px 28px;
+      width: 90%;
+      max-width: 440px;
+      position: relative;
+      transform: translateY(24px);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.active .size-modal,
+    .modal-overlay.active .cart-modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #aaa;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #1A1A1A; }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+      color: #1A1A1A;
+    }
+    .modal-product-name {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 22px;
+    }
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .size-btn {
+      padding: 10px 14px;
+      border: 2px solid #ddd;
+      background: none;
+      border-radius: 4px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 52px;
+      text-align: center;
+    }
+    .size-btn:hover { border-color: #1A1A1A; }
+    .size-btn.selected {
+      border-color: #E63946;
+      background: #E63946;
+      color: #fff;
+    }
+    #size-modal-btn { width: 100%; }
+    #size-modal-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Cart modal */
+    .cart-modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 540px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform: translateY(24px);
+      transition: transform 0.3s;
+    }
+    .cart-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .cart-modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #1A1A1A;
+    }
+    .cart-modal-body {
+      overflow-y: auto;
+      flex: 1;
+      padding: 8px 28px;
+    }
+    .cart-empty {
+      text-align: center;
+      color: #aaa;
+      padding: 48px 0;
+      font-size: 15px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-img {
+      width: 60px;
+      height: 45px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f5f5f5;
+      flex-shrink: 0;
+    }
+    .cart-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #1A1A1A;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-item-size { font-size: 12px; color: #999; margin-bottom: 3px; }
+    .cart-item-price { font-size: 15px; font-weight: 600; color: #E63946; }
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ddd;
+      background: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .qty-btn:hover { border-color: #1A1A1A; background: #1A1A1A; color: #fff; }
+    .qty-display { min-width: 22px; text-align: center; font-size: 15px; font-weight: 600; }
+    .remove-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      color: #bbb;
+      transition: color 0.2s;
+    }
+    .remove-btn:hover { color: #E63946; }
+    .cart-modal-footer {
+      padding: 16px 28px 24px;
+      border-top: 1px solid #eee;
+    }
+    .cart-total {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: #1A1A1A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-checkout-btn { width: 100%; font-size: 15px; padding: 14px; }
+
+    /* ===== ЛІСТИНГ 2.8 – CSS медіа-запити для адаптивності ===== */
+    @media (max-width: 1024px) {
+      /* Для невеликих моніторів або горизонтальних планшетів робимо 3 в ряд */
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 0 3%;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 3%;
+      }
+      .main-nav { display: none; }
+      .main-nav.active { display: block; width: 100%; }
+      .categories-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+      .catalog-layout { flex-direction: column; }
+      .filters-sidebar { width: 100%; }
+      
+      /* На планшетах каталог стає по 2 в ряд */
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .sale-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      /* На мобільних картки стають по 1 в ряд для зручності натискання пальцем */
+      .products-grid { grid-template-columns: 1fr; }
+      .sale-grid { grid-template-columns: 1fr; }
+      .hero-slider { height: 60vh; }
+      .slide-content h1 { font-size: 28px; }
+      .slide-content p { font-size: 16px; }
+      .btn-primary { padding: 10px 20px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">SoleStyle</a>
+    <nav class="main-nav">
+      <ul class="nav-list">
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#sale">Акції</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <div class="header-icons">
+      <a href="#" class="icon-search">🔍</a>
+      <a href="#" class="icon-cart" onclick="event.preventDefault(); openCartModal();">
+        🛒<span class="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero-slider">
+    <div class="slide active" style="background-image: linear-gradient(135deg, #1A1A1A 0%, #3a3a3a 100%);">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>Нова колекція 2026</h1>
+        <p>Стильне взуття для кожного кроку</p>
+        <a href="#catalog" class="btn-primary">Переглянути каталог</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(135deg, #E63946 0%, #c0303c 100%);">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>Акції та знижки</h1>
+        <p>До -40% на літню колекцію</p>
+        <a href="#sale" class="btn-primary">Дивитись акції</a>
+      </div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <h1>Зручна доставка</h1>
+        <p>По всій Україні від 1–2 днів</p>
+        <a href="#contacts" class="btn-primary">Дізнатись більше</a>
+      </div>
+    </div>
+    <button class="slider-btn prev">&#10094;</button>
+    <button class="slider-btn next">&#10095;</button>
+  </section>
+
+  <section class="categories">
+    <h2 class="section-title">Категорії</h2>
+    <div class="categories-grid">
+      <a href="#catalog" class="category-card" data-filter="women">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#f8b4bc,#e8a0a8);display:flex;align-items:center;justify-content:center;font-size:80px;">👠</div>
+        <span>Жіноче</span>
+      </a>
+      <a href="#catalog" class="category-card" data-filter="men">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#b4c8f8,#8aaae0);display:flex;align-items:center;justify-content:center;font-size:80px;">👞</div>
+        <span>Чоловіче</span>
+      </a>
+      <a href="#catalog" class="category-card" data-filter="kids">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#b4f8c8,#8ae0aa);display:flex;align-items:center;justify-content:center;font-size:80px;">👟</div>
+        <span>Дитяче</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="catalog">
+    <h2 class="section-title">Каталог товарів</h2>
+    <div class="catalog-layout">
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <label for="filter-category">Категорія</label>
+          <select id="filter-category">
+            <option value="all">Всі</option>
+            <option value="women">Жіноче</option>
+            <option value="men">Чоловіче</option>
+            <option value="kids">Дитяче</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-brand">Бренд</label>
+          <select id="filter-brand">
+            <option value="all">Всі бренди</option>
+            <option value="Nike">Nike</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Puma">Puma</option>
+            <option value="New Balance">New Balance</option>
+            <option value="Vans">Vans</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filter-season">Сезон</label>
+          <select id="filter-season">
+            <option value="all">Всі сезони</option>
+            <option value="summer">Літо</option>
+            <option value="winter">Зима</option>
+            <option value="all-season">Всесезонне</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Ціна: до <span id="price-display">5000 грн</span></label>
+          <input type="range" id="filter-price" min="500" max="8000" value="5000" step="100">
+        </div>
+        <button class="btn-filter" onclick="applyFilters()">Застосувати</button>
+        <br><br>
+        <button class="btn-filter" onclick="resetFilters()">Скинути</button>
+      </aside>
+
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <section class="sale-section" id="sale">
+    <h2 class="section-title">Акції та Знижки</h2>
+    <div class="sale-grid">
+      <div class="sale-card">
+        <span class="sale-badge">-30%</span>
+        <div class="sale-img">
+          <img src="https://images.unsplash.com/photo-1580902215262-9b941bc6eab3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8TmlrZSUyMEFpciUyME1heCUyMDI3MHxlbnwwfHwwfHx8MA%3D%3Dfit=crop" alt="Nike Air Max 270">
+        </div>
+        <div class="sale-info">
+          <span class="sale-brand">Nike</span>
+          <h3 class="sale-name">Nike Air Max 270</h3>
+          <div class="price-row">
+            <span class="price-old">3 200 грн</span>
+            <span class="price-new">2 240 грн</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart(1)">До кошика</button>
+        </div>
+      </div>
+
+      <div class="sale-card">
+        <span class="sale-badge">-40%</span>
+        <div class="sale-img">
+          <img src="https://images.unsplash.com/photo-1593287073863-c992914cb3e3?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dfit=crop" alt="Adidas Superstar">
+        </div>
+        <div class="sale-info">
+          <span class="sale-brand">Adidas</span>
+          <h3 class="sale-name">Adidas Superstar</h3>
+          <div class="price-row">
+            <span class="price-old">2 600 грн</span>
+            <span class="price-new">1 560 грн</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart(5)">До кошика</button>
+        </div>
+      </div>
+
+      <div class="sale-card">
+        <span class="sale-badge">-25%</span>
+        <div class="sale-img">
+          <img src="https://images.unsplash.com/photo-1719759674376-a001dc166cb6?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" alt="Adidas Vac-Run">
+        </div>
+        <div class="sale-info">
+          <span class="sale-brand">Adidas</span>
+          <h3 class="sale-name">Adidas Vac-Run</h3>
+          <div class="price-row">
+            <span class="price-old">3 800 грн</span>
+            <span class="price-new">2 850 грн</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart(11)">До кошика</button>
+        </div>
+      </div>
+
+      <div class="sale-card">
+        <span class="sale-badge">-35%</span>
+        <div class="sale-img">
+          <img src="https://images.unsplash.com/photo-1696086152508-1711cc7bcc9d?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&fit=crop" alt="Vans Old Skool">
+        </div>
+        <div class="sale-info">
+          <span class="sale-brand">Vans</span>
+          <h3 class="sale-name">Vans Old Skool</h3>
+          <div class="price-row">
+            <span class="price-old">2 400 грн</span>
+            <span class="price-new">1 560 грн</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart(7)">До кошика</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2 class="section-title">Наші переваги</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="icon">🚚</div>
+        <h4>Швидка доставка</h4>
+        <p>Доставка по всій Україні від 1 до 2 робочих днів</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">↩️</div>
+        <h4>Легке повернення</h4>
+        <p>14 днів на повернення або обмін без пояснень</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🔒</div>
+        <h4>Безпечна оплата</h4>
+        <p>Захищені платежі через LiqPay та Monobank</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">⭐</div>
+        <h4>Оригінальна якість</h4>
+        <p>Лише оригінальне взуття від перевірених постачальників</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2 class="section-title">Відгуки клієнтів</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Замовляла кросівки Nike — прийшли швидко, упаковка ціла, розмір точний. Дуже задоволена якістю та сервісом!</p>
+        <span class="review-author">— Олена К., Луцьк</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Чудовий магазин! Великий вибір чоловічого взуття, зручна фільтрація. Адідас Стен Сміт виглядають один в один як на фото.</p>
+        <span class="review-author">— Максим В., Київ</span>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">Замовила дитячі кросівки для сина — дуже якісні. Єдине побажання — більше варіантів кольорів. В цілому рекомендую!</p>
+        <span class="review-author">— Наталія Р., Рівне</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 70px 5%; background: #F5F5F5;" id="contacts">
+    <h2 class="section-title">Контакти</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:800px;margin:0 auto;">
+      <div>
+        <h4 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Наша адреса</h4>
+        <p style="line-height:2;color:#555;">📍 м. Луцьк, вул. Коперника, 34<br>
+        📞 +38 (050) 123-45-67<br>
+        ✉️ info@solestyle.com.ua<br>
+        🕐 Пн–Пт: 9:00–18:00</p>
+      </div>
+      <div>
+        <h4 style="font-family:'Playfair Display',serif;margin-bottom:15px;">Написати нам</h4>
+        <input type="text" id="contact-name" placeholder="Ваше ім'я" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;font-family:'Raleway',sans-serif;">
+        <input type="email" id="contact-email" placeholder="Email" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;font-family:'Raleway',sans-serif;">
+        <textarea id="contact-msg" placeholder="Повідомлення" rows="4" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #ddd;font-family:'Raleway',sans-serif;resize:vertical;"></textarea>
+        <button class="btn-primary" onclick="submitForm()" style="width:100%;">Надіслати</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <span class="logo">SoleStyle</span>
+        <p>Ваш онлайн-магазин стильного взуття для всієї родини.</p>
+      </div>
+      <div class="footer-nav">
+        <h4>Навігація</h4>
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#sale">Акції</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-contacts">
+        <h4>Контакти</h4>
+        <p>м. Луцьк, вул. Коперника, 34</p>
+        <p>Тел: +38 (050) 123-45-67</p>
+        <p>Email: info@solestyle.com.ua</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SoleStyle. Усі права захищено.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="size-modal-overlay" onclick="if(event.target===this)closeSizeModal()">
+    <div class="size-modal">
+      <button class="modal-close" onclick="closeSizeModal()">&#10005;</button>
+      <h3 class="modal-title">Оберіть розмір</h3>
+      <p class="modal-product-name" id="size-modal-product-name"></p>
+      <div class="size-grid" id="size-modal-grid"></div>
+      <button class="btn-primary" id="size-modal-btn" onclick="confirmAddToCart()" disabled>До кошика</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cart-modal-overlay" onclick="if(event.target===this)closeCartModal()">
+    <div class="cart-modal">
+      <div class="cart-modal-header">
+        <h3>Ваш кошик</h3>
+        <button class="modal-close" onclick="closeCartModal()">&#10005;</button>
+      </div>
+      <div class="cart-modal-body" id="cart-modal-body"></div>
+      <div class="cart-modal-footer" id="cart-modal-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      { id: 1,  name: "Nike Air Max 270",     brand: "Nike",        category: "men",   price: 3200, size: [40,41,42,43,44], season: "summer",     img: "https://images.unsplash.com/photo-1580902215262-9b941bc6eab3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8TmlrZSUyMEFpciUyME1heCUyMDI3MHxlbnwwfHwwfHx8MA%3D%3Dauto=format&fit=crop" },
+      { id: 2,  name: "Adidas Stan Smith",    brand: "Adidas",      category: "women", price: 2800, size: [36,37,38,39,40], season: "all-season", img: "https://images.unsplash.com/photo-1544441892-794166f1e3be?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 3,  name: "Nike Air Force 1",     brand: "Nike",        category: "men",   price: 3500, size: [41,42,43,44,45], season: "all-season", img: "https://images.unsplash.com/photo-1588361861040-ac9b1018f6d5?q=80&w=928&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 4,  name: "Puma Suede Classic",   brand: "Puma",        category: "women", price: 2200, size: [36,37,38,39],    season: "all-season", img: "https://images.unsplash.com/photo-1632993819240-7739e7b6959a?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 5,  name: "Adidas Superstar",     brand: "Adidas",      category: "women", price: 2600, size: [36,37,38,39,40], season: "all-season", img: "https://images.unsplash.com/photo-1593287073863-c992914cb3e3?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 6,  name: "Nike Air Jordan 1",    brand: "Nike",        category: "kids",  price: 1800, size: [30,31,32,33,34], season: "summer",     img: "https://images.unsplash.com/photo-1602231379593-b85a472e3c99?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 7,  name: "Vans Old Skool",       brand: "Vans",        category: "men",   price: 2400, size: [40,41,42,43],    season: "all-season", img: "https://images.unsplash.com/photo-1696086152508-1711cc7bcc9d?q=80&w=1160&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 8,  name: "New Balance 997",      brand: "New Balance", category: "women", price: 3100, size: [36,37,38,39,40], season: "all-season", img: "https://images.unsplash.com/photo-1621315271772-28b1f3a5df87?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 9,  name: "Adidas Gazelle Kids",  brand: "Adidas",      category: "kids",  price: 1600, size: [28,29,30,31,32], season: "all-season", img: "https://images.unsplash.com/photo-1726312045271-63d746467b48?q=80&w=654&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 10, name: "Nike Pegasus Trail 5",      brand: "Nike",        category: "men",   price: 4200, size: [41,42,43,44,45], season: "summer",     img: "https://images.unsplash.com/photo-1739132268693-8ba353f0959c?q=80&w=1696&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 11, name: "Adidas Vac-Run",            brand: "Adidas",        category: "men",   price: 3800, size: [40,41,42,43],    season: "all-season", img: "https://images.unsplash.com/photo-1719759674376-a001dc166cb6?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+      { id: 12, name: "Vans Sk8-Hi",       brand: "Vans",        category: "women", price: 1900, size: [36,37,38,39,40], season: "summer",     img: "https://images.unsplash.com/photo-1626379530580-6a58c5cf1d5e?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dauto=format&fit=crop" },
+    ];
+
+    function renderProducts(filtered) {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999;padding:40px;">Товарів не знайдено. Спробуйте змінити фільтри.</p>';
+        return;
+      }
+      filtered.forEach(product => {
+        grid.innerHTML += `
+          <div class="product-card">
+            <div class="product-img">
+              <img src="${product.img}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+              <span class="brand">${product.brand}</span>
+              <h3 class="product-name" title="${product.name}">${product.name}</h3>
+              <span class="price">${product.price.toLocaleString('uk-UA')} грн</span>
+              <button class="btn-cart" onclick="addToCart(${product.id})">
+                До кошика
+              </button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function applyFilters() {
+      const category = document.getElementById('filter-category').value;
+      const brand    = document.getElementById('filter-brand').value;
+      const season   = document.getElementById('filter-season').value;
+      const maxPrice = parseInt(document.getElementById('filter-price').value);
+      const filtered = products.filter(p =>
+        (category === 'all' || p.category === category) &&
+        (brand    === 'all' || p.brand    === brand)    &&
+        (season   === 'all' || p.season   === season)   &&
+        p.price <= maxPrice
+      );
+      renderProducts(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-category').value = 'all';
+      document.getElementById('filter-brand').value    = 'all';
+      document.getElementById('filter-season').value   = 'all';
+      document.getElementById('filter-price').value    = 5000;
+      document.getElementById('price-display').textContent = '5000 грн';
+      renderProducts(products);
+    }
+
+    document.getElementById('filter-price').addEventListener('input', function () {
+      document.getElementById('price-display').textContent = parseInt(this.value).toLocaleString('uk-UA') + ' грн';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts(products);
+      document.querySelectorAll('.category-card[data-filter]').forEach(card => {
+        card.addEventListener('click', e => {
+          e.preventDefault();
+          document.getElementById('filter-category').value = card.dataset.filter;
+          applyFilters();
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    });
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let pendingProductId = null;
+    let selectedSize = null;
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      pendingProductId = productId;
+      selectedSize = null;
+
+      document.getElementById('size-modal-product-name').textContent = product.name;
+      const grid = document.getElementById('size-modal-grid');
+      grid.innerHTML = '';
+      product.size.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'size-btn';
+        btn.textContent = s;
+        btn.onclick = () => selectSize(s);
+        grid.appendChild(btn);
+      });
+      document.getElementById('size-modal-btn').disabled = true;
+      document.getElementById('size-modal-overlay').classList.add('active');
+    }
+
+    function selectSize(size) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.classList.toggle('selected', String(btn.textContent) === String(size));
+      });
+      document.getElementById('size-modal-btn').disabled = false;
+    }
+
+    function confirmAddToCart() {
+      if (!pendingProductId || selectedSize === null) return;
+      const product = products.find(p => p.id === pendingProductId);
+      const existing = cart.find(i => i.id === pendingProductId && String(i.size) === String(selectedSize));
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ ...product, size: selectedSize, quantity: 1 });
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      closeSizeModal();
+      showNotification('✓ Товар додано до кошика!');
+    }
+
+    function closeSizeModal() {
+      document.getElementById('size-modal-overlay').classList.remove('active');
+      pendingProductId = null;
+      selectedSize = null;
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById('cart-modal-overlay').classList.add('active');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cart-modal-overlay').classList.remove('active');
+    }
+
+    function renderCartModal() {
+      const body = document.getElementById('cart-modal-body');
+      const footer = document.getElementById('cart-modal-footer');
+
+      if (cart.length === 0) {
+        body.innerHTML = '<p class="cart-empty">🛒 Кошик порожній</p>';
+        footer.innerHTML = '';
+        return;
+      }
+
+      body.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-img">
+            <img src="${item.img}" alt="${item.name}">
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-size">Розмір: ${item.size !== undefined ? item.size : '—'}</div>
+            <div class="cart-item-price">${(item.price * item.quantity).toLocaleString('uk-UA')} грн</div>
+          </div>
+          <div class="cart-item-controls">
+            <button class="qty-btn" onclick="changeQtyModal(${item.id}, '${item.size}', -1)">−</button>
+            <span class="qty-display">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeQtyModal(${item.id}, '${item.size}', 1)">+</button>
+            <button class="remove-btn" title="Видалити" onclick="removeFromCartModal(${item.id}, '${item.size}')">🗑️</button>
+          </div>
+        </div>`).join('');
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      footer.innerHTML = `
+        <div class="cart-total">
+          <span>Разом:</span>
+          <strong>${total.toLocaleString('uk-UA')} грн</strong>
+        </div>
+        <button class="btn-primary cart-checkout-btn" onclick="checkout()">Оформити замовлення</button>`;
+    }
+
+    function changeQtyModal(productId, size, delta) {
+      const item = cart.find(i => i.id === productId && String(i.size) === String(size));
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => !(i.id === productId && String(i.size) === String(size)));
+      }
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      renderCartModal();
+    }
+
+    function removeFromCartModal(productId, size) {
+      cart = cart.filter(i => !(i.id === productId && String(i.size) === String(size)));
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      renderCartModal();
+    }
+
+    function checkout() {
+      closeCartModal();
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      showNotification('✓ Замовлення оформлено! Ми зв\'яжемося з вами незабаром.');
+    }
+
+    function updateCartCount() {
+      const total = cart.reduce((sum, i) => sum + i.quantity, 0);
+      document.querySelector('.cart-count').textContent = total;
+    }
+
+    function showNotification(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    updateCartCount();
+
+    // Слайдер
+    (function initSlider() {
+      const slides = document.querySelectorAll('.slide');
+      let current = 0;
+      function goTo(n) {
+        slides[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+      }
+      document.querySelector('.slider-btn.prev').addEventListener('click', () => goTo(current - 1));
+      document.querySelector('.slider-btn.next').addEventListener('click', () => goTo(current + 1));
+      setInterval(() => goTo(current + 1), 5000);
+    })();
+
+    // Форма контактів
+    function submitForm() {
+      const name  = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const msg   = document.getElementById('contact-msg').value.trim();
+      if (!name || !email || !msg) {
+        showNotification('⚠ Заповніть всі поля форми!');
+        return;
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showNotification('⚠ Введіть коректний email!');
+        return;
+      }
+      document.getElementById('contact-name').value  = '';
+      document.getElementById('contact-email').value = '';
+      document.getElementById('contact-msg').value   = '';
+      showNotification('✓ Повідомлення надіслано! Ми зв\'яжемося з вами.');
+    }
+  </script>
+</body>
+</html>
